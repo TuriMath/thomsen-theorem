@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+5fdf9bb2dde7e0f531c6d76f8f5d2808c7a7ed2003b1ca8ff476e250fb78b9b8  Theorems/ThomsenTheorem/A.lean
+0dffcc2d5f595d7e4310eb543cd01295eeea85124522526becf9d71f27f10c0d  Theorems/ThomsenTheorem/B.lean
+82bef52babe284d4658a8bf9c0369893749ca84ec178ff2da1626833c50eb906  Theorems/ThomsenTheorem/Equiv.lean
