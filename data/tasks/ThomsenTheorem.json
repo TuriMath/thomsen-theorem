@@ -1,0 +1,14 @@
+{
+  "slug": "ThomsenTheorem",
+  "issue": "TuriMath/thomsen-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, Thomsen's theorem; Schülerduden Mathematik II (2004), pp. 358-359",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["LinearIndependent.pair_iff", "affineIndependent_iff_of_fintype", "AffineMap.lineMap_apply", "vsub_sub_vsub_cancel_right", "vectorSpan_pair_rev", "basisOfLinearIndependentOfCardEqFinrank"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proof in the frame b=B-A, c=C-A (linearly independent): each of the six steps gives two coefficient equations via linear independence, and the points are q2=(1-u)b, q3=(1-u)c, q4=ub+(1-u)c, q5=ub, q6=uc, q7=q1. Proved directly in a general real affine plane (finrank 2 is not even needed). No prior Lean formalization found (searched 2026-12-04 IST)."
+}
