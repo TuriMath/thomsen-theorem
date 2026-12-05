@@ -1,27 +1,20 @@
-# <Theorem name>
+# Thomsen's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Take a triangle ABC (A, B, C not collinear) in a real affine plane, and a point P₁ on the edge BC. Draw the parallel to AC through P₁ meeting AB in P₂, the parallel to BC through P₂ meeting AC in P₃, the parallel to AB through P₃ meeting BC in P₄, the parallel to AC through P₄ meeting AB in P₅, the parallel to BC through P₅ meeting AC in P₆, and the parallel to AB through P₆ meeting BC in P₇. Then P₇ = P₁, so the path P₁P₂P₃P₄P₅P₆P₁ is closed.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Thomsen's theorem"; *Schülerduden – Mathematik II* (2004), pp. 358–359.
+**Status:** verified, Tier 3; proof in TuriMath/thomsen-theorem#3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/ThomsenTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Work in the frame b = B − A, c = C − A, which is linearly independent. Each of the six parallel-line steps gives two coefficient equations by linear independence. With P₁ = A + (1 − u)b + uc, the points come out as P₂ = A + (1 − u)b, P₃ = A + (1 − u)c, P₄ = A + ub + (1 − u)c, P₅ = A + ub, P₆ = A + uc and P₇ = P₁. The proof is direct, in a general real affine plane.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
